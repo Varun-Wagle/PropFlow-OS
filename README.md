@@ -8,6 +8,14 @@ It unifies lead capture, durable automated follow-up sequences, explainable AI p
 
 ---
 
+## Live Platform Video Walkthrough
+
+Watch the full authenticated walkthrough (Split-Screen Sign-In → Platform Super Admin → Owner Dashboard → Lead CRM → Follow-Up Automation → AI Property Matching → Visit Scheduler → Executive BI → Licensed Modules → Scoped RBAC → Audit Logs):
+
+- **[Watch / Download `PropFlow_OS_Live_Demo.mp4`](demo/PropFlow_OS_Live_Demo.mp4)** *(1440×900 H.264, 30 fps, 49s, 3.29 MB)*
+
+---
+
 ## System Architecture & Workflow Overview
 
 ```mermaid
@@ -24,19 +32,19 @@ flowchart LR
 
 1. **Multi-Tenant Core, RBAC & Audit Logging**
    - Organization-level data isolation enforced with **PostgreSQL Row-Level Security (RLS)** and scoped permissions (`organization`, `department`, `team`, `assigned`, `own`).
-   - Built-in Role & Permission Matrix (`Organization Owner`, `Organization Admin`, `Auditor`, plus custom brokerage roles) and an append-only security audit trail.
+   - Built-in Role & Permission Matrix (`Platform Super Admin`, `Organization Owner`, `Organization Admin`, `Read-Only Auditor`, plus custom brokerage roles) and an append-only security audit trail.
 
 2. **Lead Management & CRM (`lead_management`)**
-   - Centralized lead capture with priority classification (`High`, `Medium`, `Low`), budget/location criteria, duplicate detection, stage transitions, and team assignment.
+   - Centralized lead capture with priority classification (`Urgent`, `High`, `Medium`, `Low`), budget/location criteria, duplicate detection, stage transitions, and team assignment.
 
 3. **Sales Follow-Up & Conversion Automation (`follow_up_automation`)**
-   - Multi-step automated sequences with local timezone scheduling, auto-enrollment on lead creation, durable execution retries, and automatic terminal-stage stop rules.
+   - Multi-step automated sequences with local timezone scheduling, auto-enrollment on lead creation or stage change, durable execution retries, and automatic terminal-stage stop rules.
 
 4. **AI Property Matching & Inventory (`property_matching`)**
-   - Filters agency inventory against hard buyer constraints (budget, bedrooms, listing mode, location), scores candidate listings with explainable confidence rankings, and supports optional AI-grounded summaries.
+   - Filters agency inventory against hard buyer constraints (budget, bedrooms, listing mode, location), scores candidate listings with explainable confidence rankings (100-point weighted breakdown), and supports optional AI-grounded summaries.
 
 5. **Property Visit & Appointment Management (`visit_management`)**
-   - Schedules property showings, calls, and meetings with atomic overlap checks on both staff and listings (preventing double-booked visits).
+   - Schedules property showings, calls, and meetings with atomic overlap checks on both staff and listings (preventing double-booked visits via PostgreSQL exclusion constraints).
 
 6. **Business Intelligence & Owner Dashboard (`business_intelligence`)**
    - Live organization-timezone metrics across active pipeline stages, lead sources, match runs, and appointment conversion bottlenecks.
@@ -44,6 +52,14 @@ flowchart LR
 ---
 
 ## System Screenshots & Dashboard Walkthrough
+
+### Workspace Sign-In & Multi-Tenant Provisioning
+
+| Redesigned Split-Screen Sign-In | Platform Super Admin Console |
+| :---: | :---: |
+| ![Workspace Login](screenshots/01_login.png) | ![Platform Super Admin](screenshots/11_platform_admin.png) |
+
+---
 
 ### Owner Command Center & Lead Management CRM
 
@@ -69,26 +85,25 @@ flowchart LR
 
 ---
 
-### Multi-Tenant Governance, RBAC, Audit Logs & Authentication
+### Governance, Module Licensing, RBAC & Audit Logs
 
 | Licensed Modules Registry | Roles & Scoped Permissions |
 | :---: | :---: |
 | ![Modules Registry](screenshots/08_modules_registry.png) | ![Roles and RBAC](screenshots/09_roles_rbac.png) |
 
-| Security Audit Trail | Workspace Sign-In |
-| :---: | :---: |
-| ![Audit Logs](screenshots/10_audit_logs.png) | ![Workspace Login](screenshots/01_login.png) |
+| Security Audit Trail |
+| :---: |
+| ![Audit Logs](screenshots/10_audit_logs.png) |
 
 ---
 
 ## Latest Updates — December 2026
 
 - **PropFlow OS Brand Identity & Iconography**: Rebranded the dashboard shell, metadata, and auth flows from `PropCore Platform` to **PropFlow OS** with a new geometric architectural SVG logo mark and favicon.
-- **Redesigned Split-Screen Login Experience**: Balanced **50/50** desktop layout pairing twilight architectural real estate photography with streamlined sign-in UX, password visibility toggle, and clear multi-tenant security highlights (`5 Systems`, `Tenant RLS`, `RBAC`).
+- **Redesigned Split-Screen Login Experience**: Balanced **50/50** desktop layout pairing twilight architectural real estate photography with streamlined sign-in UX, password visibility toggle, and multi-tenant security highlights (`5 Systems`, `Tenant RLS`, `RBAC`).
 - **Unified `nuvora.one` Attribution Footer**: Added a crisp single-line branded footer (`PropFlow OS · Real Estate Automation Platform · © 2026` · `Built by nuvora.one`) across authentication pages and the dashboard shell.
 - **Consistent Auth Flow Branding**: Updated password recovery, password reset, organization selection, and invitation acceptance pages to match the PropFlow OS design language.
-
-> *Note: The walkthrough screenshots above show the prior visual capture; refreshed PropFlow OS screenshots can be added after the latest UI rollout.*
+- **Refreshed Screenshots & Video Walkthrough**: Re-captured all 11 product screenshots at `1440×900` with live showcase data and added [`PropFlow_OS_Live_Demo.mp4`](demo/PropFlow_OS_Live_Demo.mp4).
 
 ---
 
