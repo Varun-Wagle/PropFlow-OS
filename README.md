@@ -1,4 +1,4 @@
-# PropFlow OS — Real Estate Automation Platform
+# <img src="assets/propflow-os-icon.svg" alt="PropFlow OS" width="32" align="absmiddle" /> PropFlow OS — Real Estate Automation Platform
 
 **PropFlow OS** is a multi-tenant, role-based **Real Estate Automation & Conversion Platform** built by **[Nuvora.One](https://nuvora.one)**.
 
@@ -78,6 +78,17 @@ flowchart LR
 | Security Audit Trail | Workspace Sign-In |
 | :---: | :---: |
 | ![Audit Logs](screenshots/10_audit_logs.png) | ![Workspace Login](screenshots/01_login.png) |
+
+---
+
+## Latest Updates — December 2026
+
+- **PropFlow OS Brand Identity & Iconography**: Rebranded the dashboard shell, metadata, and auth flows from `PropCore Platform` to **PropFlow OS** with a new geometric architectural SVG logo mark and favicon.
+- **Redesigned Split-Screen Login Experience**: Balanced **50/50** desktop layout pairing twilight architectural real estate photography with streamlined sign-in UX, password visibility toggle, and clear multi-tenant security highlights (`5 Systems`, `Tenant RLS`, `RBAC`).
+- **Unified `nuvora.one` Attribution Footer**: Added a crisp single-line branded footer (`PropFlow OS · Real Estate Automation Platform · © 2026` · `Built by nuvora.one`) across authentication pages and the dashboard shell.
+- **Consistent Auth Flow Branding**: Updated password recovery, password reset, organization selection, and invitation acceptance pages to match the PropFlow OS design language.
+
+> *Note: The walkthrough screenshots above show the prior visual capture; refreshed PropFlow OS screenshots can be added after the latest UI rollout.*
 
 ---
 
